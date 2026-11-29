@@ -6,6 +6,9 @@ import pandas as pd
 
 logger = logging.getLogger(__name__)
 
+def count_raw_rows(caminho):
+    envelope, df = load_raw(caminho)
+    return len(df)
 
 def load_raw(caminho):
     """Le um arquivo raw e devolve (metadados, DataFrame bruto)."""
