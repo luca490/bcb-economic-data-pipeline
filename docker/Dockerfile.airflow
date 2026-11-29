@@ -1,0 +1,5 @@
+ARG AIRFLOW_IMAGE_TAG=3.3.2
+FROM apache/airflow:${AIRFLOW_IMAGE_TAG}
+
+COPY docker/requirements-airflow.txt /tmp/requirements-airflow.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-airflow.txt
