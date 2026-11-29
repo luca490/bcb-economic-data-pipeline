@@ -27,7 +27,7 @@ def step_transform(raw_path, series_code):
     """Le o raw, limpa e grava o resultado em parquet na staging. Devolve o caminho."""
     df = transform_raw_file(raw_path)
     STAGING_DIR.mkdir(parents=True, exist_ok=True)
-    destino = STAGING_DIR / f"sgs_{series_code}_{Path(raw_path).stem}.parquet"
+    destino = STAGING_DIR / f"{Path(raw_path).stem}.parquet"
     df.to_parquet(destino, index=False)
     return str(destino)
 
