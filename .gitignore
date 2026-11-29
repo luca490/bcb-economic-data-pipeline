@@ -224,3 +224,4 @@ __marimo__/
 # Dados brutos do pipeline
 data/raw/*
 !data/raw/.gitkeep
+data/staging/*
