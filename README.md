@@ -8,6 +8,8 @@ data warehouse PostgreSQL. Orquestrado com Apache Airflow e executado em Docker.
 
 ## Arquitetura
 
+![DAG no Airflow](docs/img/dag-graph.png)
+
 ```mermaid
 flowchart LR
     A[API BCB / SGS] --> B[extract]
