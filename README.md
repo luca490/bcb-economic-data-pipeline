@@ -1,6 +1,6 @@
 # Pipeline ETL da Selic (Banco Central do Brasil)
 
-![CI](https://github.com/luca490/bcb-economic-data-pipeline/actions/workflows/ci.yml/badge.svg)
+![CI]([![CI](https://github.com/luca490/bcb-economic-data-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/luca490/bcb-economic-data-pipeline/actions/workflows/ci.yml))
 
 Pipeline de dados ponta a ponta que extrai a taxa Selic diária da API pública do
 Banco Central (SGS), guarda o dado bruto, limpa, valida a qualidade e carrega em um
@@ -76,7 +76,7 @@ A DAG `bcb_selic_diaria` roda de segunda a sexta, às 8h UTC, com 4 tarefas enca
 |---|---|
 | Guardar o dado bruto sem alterar | Um bug na limpeza se corrige reprocessando o raw, sem depender da API |
 | Retry só em erros temporários (timeout, conexão, 5xx) | Um 404 vai se repetir igual, então tentar de novo só atrasa a falha |
-| Backoff exponencial (1s, 2s, 4s) | Dá tempo à API de se recuperar |
+| | Backoff exponencial (1s, depois 2s entre as 3 tentativas) | Dá tempo à API de se recuperar | |
 | Data lida com `format="%d/%m/%Y"` | A API devolve `dd/mm/aaaa`, e a leitura ambígua troca dia e mês sem avisar |
 | `valor` aceita vírgula ou ponto | O formato do dado externo não é confiável |
 | `NUMERIC` no banco | Decimal exato, sem erro de ponto flutuante |
